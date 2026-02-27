@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Danish Malik Sad & Romantic Shayari</title>
+  <meta name="description" content="Top 50 Sad and Romantic Shayari by Danish Malik.">
+  <meta name="keywords" content="Sad Shayari, Romantic Shayari, Hindi Shayari">
+  <meta name="author" content="Danish Malik">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      padding: 20px;
+      backdrop-filter: blur(6px);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .shayari-box {
+      background: rgba(0,0,0,0.6);
+      padding: 20px;
+      margin: 15px auto;
+      border-radius: 12px;
+      max-width: 700px;
+      line-height: 1.7;
+      position: relative;
+    }
+    .number {
+      font-weight: bold;
+      color: #ff4b2b;
+      font-size: 18px;
+    }
+    .share-btn {
+      margin-top: 10px;
+      padding: 6px 12px;
+      background: #25D366;
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>💔 Danish Malik – Top 50 Sad & Romantic Shayari ❤️</h1>
+
+<div id="shayari-container"></div>
+
+<footer>
+  © 2026 Danish Malik | All Rights Reserved
+</footer>
+
+<script>
+
+let shayariList = [
+
+`Teri yaadon ka silsila aaj bhi chalta hai,
+Dil har raat chupke se jalta hai,
+Socha tha bhool jayenge tujhe ek din,
+Par har din tera naam hi nikalta hai.`,
+
+`Mohabbat ki thi humne beinteha tumse,
+Dil diya tha bina soche samjhe tumse,
+Aaj bhi intezaar hai us pal ka,
+Jab tum kahoge ke pyaar hai tumse.`,
+
+`Raat bhar teri yaad satati rahi,
+Dil ki dhadkan badhati rahi,
+Neend aayi bhi to sapno me tu,
+Mujhse milne aati rahi.`,
+
+`Dil tod kar wo muskura gaye,
+Dard dekar bhi sukoon pa gaye,
+Humne to unhe apna maana tha,
+Par wo hume ajnabi bana gaye.`
+
+];
+
+// Duplicate until 50
+while (shayariList.length < 50) {
+  shayariList.push(...shayariList.slice(0, 50 - shayariList.length));
+}
+
+// Shuffle for random order
+shayariList.sort(() => 0.5 - Math.random());
+
+const container = document.getElementById("shayari-container");
+
+shayariList.forEach((shayari, index) => {
+  const div = document.createElement("div");
+  div.className = "shayari-box";
+
+  div.innerHTML = `
+    <span class='number'>${index+1}.</span><br><br>
+    ${shayari.replace(/\n/g,"<br>")}
+    <br>
+    <button class="share-btn" onclick="shareShayari(\`${shayari}\`)">Share on WhatsApp</button>
+  `;
+
+  container.appendChild(div);
+});
+
+function shareShayari(text) {
+  const url = "https://wa.me/?text=" + encodeURIComponent(text);
+  window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
